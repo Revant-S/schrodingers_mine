@@ -12,6 +12,9 @@ func (d *Deduce) numOfCoveredNeighbours(board [][]int, sq square) int {
 }
 
 func (d *Deduce) neighbours(board [][]int, sq square) []square {
+	if val, ok := d.neighbourCache[sq]; ok {
+		return val
+	}
 	var list []square
 	for idx := 0; idx < 8; idx++ {
 		nb := square{row: sq.row + drow[idx], col: sq.col + dcol[idx]}
@@ -20,5 +23,6 @@ func (d *Deduce) neighbours(board [][]int, sq square) []square {
 		}
 
 	}
+	d.neighbourCache[sq] = list
 	return list
 }

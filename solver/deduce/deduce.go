@@ -21,12 +21,13 @@ type square struct {
 }
 
 type Deduce struct {
-	safeSquares   *queue.Queue[square]
-	rows          int
-	cols          int
-	mines         int
-	minedSquares  map[square]struct{}
-	relaxedValues map[square]int
+	safeSquares    *queue.Queue[square]
+	rows           int
+	cols           int
+	mines          int
+	minedSquares   map[square]struct{}
+	relaxedValues  map[square]int
+	neighbourCache map[square][]square
 }
 
 func (d *Deduce) NewGame(rows, cols, mines int) {
@@ -36,6 +37,7 @@ func (d *Deduce) NewGame(rows, cols, mines int) {
 	d.mines = mines
 	d.minedSquares = make(map[square]struct{})
 	d.relaxedValues = make(map[square]int)
+	d.neighbourCache = make(map[square][]square)
 }
 
 func (d *Deduce) NextMove(ctx context.Context, st *protocol.State) (row, col int, err error) {

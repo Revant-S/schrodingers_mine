@@ -57,3 +57,10 @@ func (d *Deduce) printBoard(board [][]int) {
 	}
 	fmt.Print(b.String())
 }
+
+func (d *Deduce) isCovered(sq square, board [][]int) bool {
+	if board[sq.row][sq.col] == protocol.Covered {
+		return true
+	}
+	return false
+}
